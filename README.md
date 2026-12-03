@@ -23,6 +23,7 @@ using Python.
 |---|---|
 | AES-128 | Block Cipher |
 | ChaCha20 | Stream Cipher |
+| Salsa20 | Stream Cipher |
 | Diffie-Hellman | Key Exchange |
 | ECDH | Key Exchange |
 | HMAC | Message Authentication |
