@@ -115,6 +115,5 @@ Authentication tag 4f bd 10 ec a5 2c 44 d5 c3 a8 76 a0 55 14 67 0a
 
 The receiver uses these outputs together with the shared key, the nonce, and the same AAD. Running the demo again generates a fresh nonce and a different trace.
 
-henticated-encryption library, keep keys and internal values out of logs, and use a unique nonce for each encryption under the same key.
 
 [Specification: NIST SP 800-38D, Galois/Counter Mode (GCM)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf)
