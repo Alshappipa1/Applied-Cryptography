@@ -4,10 +4,10 @@ This educational implementation follows the message `ADEL ALSHAPPIP` from plaint
 
 ## Run the demo
 
-Place `aes.py` (the GCM driver) and `functions.py` (the AES round functions) in the same directory. From that directory, run:
+Place `aes-gcm.py` (the GCM driver) and `functions.py` (the AES round functions) in the same directory. From that directory, run:
 
 ```bash
-python3 aes.py
+python3 aes-gcm.py
 ```
 
 The demo uses Python 3.8 or later and the standard library. The optional reference check at the end of this README uses the third-party `cryptography` package.
