@@ -115,19 +115,6 @@ Authentication tag 4f bd 10 ec a5 2c 44 d5 c3 a8 76 a0 55 14 67 0a
 
 The receiver uses these outputs together with the shared key, the nonce, and the same AAD. Running the demo again generates a fresh nonce and a different trace.
 
-## Verify a run independently
-
-With `cryptography` installed, add this check after the driver computes `tag`. It checks the ciphertext and tag using the nonce from the current run, then verifies and decrypts the result.
-
-```python
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-
-reference = AESGCM(key)
-assert ciphertext + tag == reference.encrypt(nonce, message, aad)
-assert reference.decrypt(nonce, ciphertext + tag, aad) == message
-print("PASS: Ciphertext, tag, and recovered plaintext match.")
-```
-
-The example key and internal values are printed for study. For real data, use a vetted authenticated-encryption library, keep keys and internal values out of logs, and use a unique nonce for each encryption under the same key.
+henticated-encryption library, keep keys and internal values out of logs, and use a unique nonce for each encryption under the same key.
 
 [Specification: NIST SP 800-38D, Galois/Counter Mode (GCM)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf)
