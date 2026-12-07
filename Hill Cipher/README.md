@@ -1,234 +1,79 @@
+# Hill Cipher — From-Scratch Implementation
 
-# ==========================================
-# Hill Cipher - Educational Implementation
-# ==========================================
+## Overview
 
-MOD = 26
+The Hill Cipher is a classical symmetric encryption algorithm that uses matrix multiplication and modular arithmetic to encrypt and decrypt messages.
 
-message = "ADEL ALSHAPPIP"
+This project implements the Hill Cipher from scratch in Python without external libraries.
 
-key = [
-    [3, 3],
-    [2, 5]
-]
+## Objectives
 
-# ==========================================
-# 1. Modular inverse of an integer
-# ==========================================
+- Understand matrix-based encryption and decryption.
+- Calculate the modular inverse of a secret key matrix.
+- Implement matrix multiplication and modular arithmetic.
+- Verify successful plaintext recovery.
+- Understand the security limitations of classical encryption.
 
-def modular_inverse(number, mod):
+## Input Parameters
 
-    for i in range(1, mod):
+| Parameter | Value |
+|---|---|
+| Plaintext | ADEL ALSHAPPIP |
+| Key matrix size | 2 × 2 |
+| Block size | 2 characters |
+| Modulus | 26 |
+| Alphabet | A–Z |
 
-        if (number * i) % mod == 1:
-            return i
+### Secret Key Matrix
 
-    raise ValueError("Modular inverse does not exist")
+```text
+K = [3  3]
+    [2  5]
+```
 
-# ==========================================
-# 2. Calculate inverse of the key matrix
-# ==========================================
+### Inverse Key Matrix
 
-def inverse_matrix(key):
+```text
+K⁻¹ = [15  17]
+      [20   9]
+```
 
-    a = key[0][0]
-    b = key[0][1]
-    c = key[1][0]
-    d = key[1][1]
+The inverse key matrix is calculated directly from the original secret key matrix.
 
-    determinant = (a * d) - (b * c)
+## How It Works
 
-    print("Determinant:", determinant)
+### Encryption
 
-    det_inverse = modular_inverse(determinant, MOD)
+1. Convert plaintext characters into numerical values (A = 0, ..., Z = 25).
+2. Divide the plaintext into two-character blocks.
+3. Multiply each block by the secret key matrix.
+4. Apply modulo 26.
+5. Convert the resulting values into ciphertext characters.
 
-    print("Determinant inverse:", det_inverse)
+```text
+Ciphertext = (K × Plaintext) mod 26
+```
 
-    adjugate = [
-        [d, -b],
-        [-c, a]
-    ]
+### Decryption
 
-    print("Adjugate matrix:", adjugate)
+1. Calculate the modular inverse of the secret key matrix.
+2. Convert ciphertext characters into numerical values.
+3. Multiply each block by the inverse key matrix.
+4. Apply modulo 26.
+5. Recover the original normalized plaintext.
 
-    inverse = [
-        [
-            (det_inverse * d) % MOD,
-            (det_inverse * -b) % MOD
-        ],
-        [
-            (det_inverse * -c) % MOD,
-            (det_inverse * a) % MOD
-        ]
-    ]
+```text
+Plaintext = (K⁻¹ × Ciphertext) mod 26
+```
 
-    return inverse
+## Usage
 
-# ==========================================
-# 3. Matrix multiplication
-# ==========================================
+```bash
+python3 hill_cipher.py
+```
 
-def matrix_multiply(matrix, vector):
+## Security Considerations
 
-    x = (
-        matrix[0][0] * vector[0]
-        + matrix[0][1] * vector[1]
-    )
+The Hill Cipher is vulnerable to known-plaintext attacks due to its linear mathematical structure. It is not suitable for modern secure communication.
 
-    y = (
-        matrix[1][0] * vector[0]
-        + matrix[1][1] * vector[1]
-    )
-
-    result = [x % MOD, y % MOD]
-
-    print(
-        f"{vector} -> [{x}, {y}] "
-        f"mod 26 -> {result}"
-    )
-
-    return result
-
-# ==========================================
-# 4. Encryption
-# ==========================================
-
-def encrypt(plaintext, key):
-
-    plaintext = plaintext.upper()
-
-    # Keep only English alphabet characters
-    plaintext = "".join(
-        char for char in plaintext
-        if "A" <= char <= "Z"
-    )
-
-    # Padding for odd-length messages
-    if len(plaintext) % 2 != 0:
-        plaintext += "X"
-
-    ciphertext = ""
-
-    for i in range(0, len(plaintext), 2):
-
-        block = plaintext[i:i + 2]
-
-        vector = [
-            ord(block[0]) - ord("A"),
-            ord(block[1]) - ord("A")
-        ]
-
-        print("\nPlaintext block:", block)
-
-        result = matrix_multiply(key, vector)
-
-        encrypted_block = "".join(
-            chr(value + ord("A"))
-            for value in result
-        )
-
-        print("Encrypted block:", encrypted_block)
-
-        ciphertext += encrypted_block
-
-    return ciphertext
-
-# ==========================================
-# 5. Decryption
-# ==========================================
-
-def decrypt(ciphertext, inverse_key):
-
-    plaintext = ""
-
-    for i in range(0, len(ciphertext), 2):
-
-        block = ciphertext[i:i + 2]
-
-        vector = [
-            ord(block[0]) - ord("A"),
-            ord(block[1]) - ord("A")
-        ]
-
-        print("\nCiphertext block:", block)
-
-        result = matrix_multiply(inverse_key, vector)
-
-        decrypted_block = "".join(
-            chr(value + ord("A"))
-            for value in result
-        )
-
-        print("Decrypted block:", decrypted_block)
-
-        plaintext += decrypted_block
-
-    return plaintext
-
-# ==========================================
-# 6. Print inputs
-# ==========================================
-
-print("========== HILL CIPHER INPUTS ==========")
-
-print("Message:", message)
-print("Modulus:", MOD)
-
-print("\nSecret key matrix:")
-
-for row in key:
-    print(row)
-
-# ==========================================
-# 7. Generate inverse key
-# ==========================================
-
-print("\n========== KEY INVERSE ==========")
-
-inverse_key = inverse_matrix(key)
-
-print("\nInverse key matrix:")
-
-for row in inverse_key:
-    print(row)
-
-# ==========================================
-# 8. Perform encryption
-# ==========================================
-
-print("\n========== ENCRYPTION ==========")
-
-ciphertext = encrypt(message, key)
-
-print("\nCiphertext:", ciphertext)
-
-# ==========================================
-# 9. Perform decryption
-# ==========================================
-
-print("\n========== DECRYPTION ==========")
-
-recovered = decrypt(ciphertext, inverse_key)
-
-print("\nRecovered plaintext:", recovered)
-
-# ==========================================
-# 10. Verification
-# ==========================================
-
-expected = "".join(
-    char for char in message.upper()
-    if "A" <= char <= "Z"
-)
-
-if len(expected) % 2 != 0:
-    expected += "X"
-
-assert recovered == expected
-
-print("\n========== FINAL RESULTS ==========")
-
-print("Original message: ", message)
-print("Ciphertext:       ", ciphertext)
-print("Recovered message:", recovered)
-print("Verification:      PASSED")
+This implementation is intended for educational purposes and cryptographic research practice.
